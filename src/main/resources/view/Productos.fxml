@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<HBox spacing="20" styleClass="main-content" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ProductosController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <VBox styleClass="card" prefWidth="320" spacing="15">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="24" style="-fx-icon-color: #00796B;"/>
+            <Label text="Gestión de Producto" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+        </HBox>
+        <Separator/>
+
+        <VBox spacing="5">
+            <Label text="Código SKU"/>
+            <TextField fx:id="txtCodigo" promptText="Ej. MED0001" styleClass="search-bar"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Nombre del Producto"/>
+            <TextField fx:id="txtNombre" promptText="Nombre y miligramos" styleClass="search-bar"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Categoría"/>
+            <ComboBox fx:id="cmbCategoria" maxWidth="Infinity" styleClass="search-bar"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Precio de Compra (S/)"/>
+            <TextField fx:id="txtPrecioCompra" promptText="0.00" styleClass="search-bar"/>
+        </VBox>
+
+        <HBox spacing="10">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Precio (S/)"/>
+                <TextField fx:id="txtPrecio" promptText="0.00" styleClass="search-bar"/>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Stock"/>
+                <TextField fx:id="txtStock" promptText="0" styleClass="search-bar"/>
+            </VBox>
+        </HBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <VBox spacing="10">
+            <Button text="Guardar Producto" onAction="#guardarProducto" styleClass="btn-primary" maxWidth="Infinity" prefHeight="40"/>
+            <HBox spacing="10">
+                <Button text="Limpiar" onAction="#limpiarFormulario" style="-fx-background-color: #E2E8F0; -fx-cursor: hand;" maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="35"/>
+                <Button text="Eliminar" onAction="#eliminarProducto" style="-fx-background-color: #FED7D7; -fx-text-fill: #C53030; -fx-cursor: hand;" maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="35"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label text="Inventario Actual" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="search-bar-container" style="-fx-background-color: #F5F7FA;">
+                <padding><Insets top="0" right="15" bottom="0" left="15"/></padding>
+                <FontIcon iconLiteral="mdi2m-magnify" iconSize="20" style="-fx-icon-color: #A0AEC0;"/>
+                <TextField fx:id="txtBuscar" promptText="Buscar producto..." prefWidth="250" styleClass="search-bar-transparent"/>
+            </HBox>
+        </HBox>
+
+        <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+                <TableColumn fx:id="colNombre" text="Nombre del Producto" prefWidth="250"/>
+                <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="130"/>
+                <TableColumn fx:id="colPrecio" text="Precio (S/)" prefWidth="100"/>
+                <TableColumn fx:id="colStock" text="Stock" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </VBox>
+</HBox>

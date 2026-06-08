@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
+
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="20" prefHeight="70">
+            <padding><Insets left="20" right="30"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="search-bar-container">
+                <FontIcon iconLiteral="mdi2m-magnify" iconSize="20" style="-fx-icon-color: #A0AEC0;"/>
+                <TextField promptText="Buscar productos, clientes o transacciones..." prefWidth="350" styleClass="search-bar-transparent"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button styleClass="icon-button">
+                <graphic><FontIcon iconLiteral="mdi2b-bell-outline" iconSize="22" style="-fx-icon-color: #718096;"/></graphic>
+            </Button>
+            <HBox alignment="CENTER" spacing="10">
+                <Label text="A" style="-fx-background-color: #00796B; -fx-text-fill: white; -fx-background-radius: 50%; -fx-padding: 8 12; -fx-font-weight: bold;"/>
+                <VBox alignment="CENTER_LEFT">
+                    <Label text="Usuario Admin" style="-fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+                    <Label text="Administrador" style="-fx-font-size: 11px; -fx-text-fill: #718096;"/>
+                </VBox>
+            </HBox>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="5" prefWidth="240">
+            <padding><Insets top="20" right="15" bottom="20" left="15"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <padding><Insets bottom="30" left="10"/></padding>
+                <FontIcon iconLiteral="mdi2p-pill" iconSize="28" style="-fx-icon-color: white;"/>
+                <Label text="FarmaPlus" style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <Button fx:id="btnDashboard" text="Panel Principal" styleClass="nav-button, active" maxWidth="Infinity" onAction="#showDashboard">
+                <graphic><FontIcon iconLiteral="mdi2v-view-dashboard-outline" iconSize="20" styleClass="nav-icon"/></graphic>
+            </Button>
+            <Button fx:id="btnPos" text="Punto de Venta" styleClass="nav-button" maxWidth="Infinity" onAction="#showPos">
+                <graphic><FontIcon iconLiteral="mdi2c-cart-outline" iconSize="20" styleClass="nav-icon"/></graphic>
+            </Button>
+            <Button fx:id="btnProducts" text="Productos" styleClass="nav-button" maxWidth="Infinity" onAction="#showProducts">
+                <graphic><FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="20" styleClass="nav-icon"/></graphic>
+            </Button>
+            <Button fx:id="btnCustomers" text="Clientes" styleClass="nav-button" maxWidth="Infinity" onAction="#showCustomers">
+                <graphic><FontIcon iconLiteral="mdi2a-account-group-outline" iconSize="20" styleClass="nav-icon"/></graphic>
+            </Button>
+            <Button fx:id="btnReports" text="Reportes" styleClass="nav-button" maxWidth="Infinity" onAction="#showReports">
+                <graphic><FontIcon iconLiteral="mdi2f-file-chart-outline" iconSize="20" styleClass="nav-icon"/></graphic>
+            </Button>
+            <Button fx:id="btnSettings" text="Configuración" styleClass="nav-button" maxWidth="Infinity" onAction="#showSettings">
+                <graphic><FontIcon iconLiteral="mdi2c-cog-outline" iconSize="20" styleClass="nav-icon"/></graphic>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button text="Cerrar Sesión" styleClass="nav-button" maxWidth="Infinity" onAction="#logout">
+                <graphic><FontIcon iconLiteral="mdi2l-logout" iconSize="20" styleClass="nav-icon"/></graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="main-content">
+            <Label text="Seleccione un módulo en el menú lateral" style="-fx-text-fill: #A0AEC0; -fx-font-size: 16px;"/>
+        </StackPane>
+    </center>
+</BorderPane>

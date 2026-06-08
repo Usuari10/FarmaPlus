@@ -1,0 +1,138 @@
+/* =========================================
+   VARIABLES GLOBALES Y BASE
+   ========================================= */
+.root {
+    -primary: #00796B;
+    -primary-light: #26A69A;
+    -bg-color: #F5F7FA;
+    -card-bg: #FFFFFF;
+    -text-main: #2D3748;
+    -text-muted: #718096;
+    -border-color: #E2E8F0;
+}
+
+.label, .button, .text-field, .password-field, .table-view, .table-cell {
+    -fx-font-family: "Segoe UI", "Inter", "Roboto", sans-serif;
+}
+
+.main-content {
+    -fx-background-color: -bg-color;
+}
+
+/* =========================================
+   TOPBAR Y BUSCADOR
+   ========================================= */
+.topbar {
+    -fx-background-color: -card-bg;
+    -fx-border-color: transparent transparent -border-color transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.search-bar-container {
+    -fx-background-color: -bg-color;
+    -fx-background-radius: 8px;
+    -fx-padding: 0 15px;
+}
+
+.search-bar-transparent {
+    -fx-background-color: transparent;
+    -fx-padding: 10px 5px;
+    -fx-text-fill: -text-main;
+}
+
+.search-bar-transparent:focused {
+    -fx-background-color: transparent;
+}
+
+.search-bar {
+    -fx-background-color: -bg-color;
+    -fx-background-radius: 6px;
+    -fx-border-color: -border-color;
+    -fx-border-radius: 6px;
+    -fx-padding: 8px 12px;
+}
+
+.search-bar:focused {
+    -fx-border-color: -primary-light;
+    -fx-background-color: -card-bg;
+}
+
+/* =========================================
+   SIDEBAR Y NAVEGACIÓN
+   ========================================= */
+.sidebar {
+    -fx-background-color: -primary;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 2, 0);
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255, 255, 255, 0.7);
+    -fx-font-size: 14px;
+    -fx-padding: 12px 20px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER-LEFT;
+    -fx-graphic-text-gap: 15px;
+}
+
+.nav-icon {
+    -fx-icon-color: rgba(255, 255, 255, 0.7);
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: white;
+}
+
+.nav-button:hover .nav-icon {
+    -fx-icon-color: white;
+}
+
+.nav-button.active {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.nav-button.active .nav-icon {
+    -fx-icon-color: white;
+}
+
+/* =========================================
+   TARJETAS (CARDS)
+   ========================================= */
+.card {
+    -fx-background-color: -card-bg;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 10, 0, 0, 4);
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+.btn-primary {
+    -fx-background-color: -primary;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -primary-light;
+}
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-padding: 8px;
+    -fx-background-radius: 50%;
+}
+
+.icon-button:hover {
+    -fx-background-color: -bg-color;
+}

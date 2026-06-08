@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane fitToWidth="true" styleClass="main-content" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ConfiguracionController">
+    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+    <VBox spacing="25">
+        <VBox spacing="5">
+            <Label text="Configuración del Sistema" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+            <Label text="Administre los detalles de su farmacia y las preferencias globales." style="-fx-text-fill: #718096;"/>
+        </VBox>
+
+        <HBox spacing="20">
+            <VBox styleClass="card" spacing="20" HBox.hgrow="ALWAYS" prefWidth="500">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <FontIcon iconLiteral="mdi2s-storefront-outline" iconSize="24" style="-fx-icon-color: #00796B;"/>
+                    <Label text="Perfil del Negocio" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+                </HBox>
+                <Separator/>
+
+                <VBox spacing="5">
+                    <Label text="Nombre de la Farmacia" style="-fx-font-weight: bold; -fx-text-fill: #4A5568;"/>
+                    <TextField fx:id="txtNombre" styleClass="search-bar" prefHeight="40"/>
+                </VBox>
+
+                <HBox spacing="15">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="RUC" style="-fx-font-weight: bold; -fx-text-fill: #4A5568;"/>
+                        <TextField fx:id="txtRuc" styleClass="search-bar" prefHeight="40"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Teléfono" style="-fx-font-weight: bold; -fx-text-fill: #4A5568;"/>
+                        <TextField fx:id="txtTelefono" styleClass="search-bar" prefHeight="40"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="5">
+                    <Label text="Dirección" style="-fx-font-weight: bold; -fx-text-fill: #4A5568;"/>
+                    <TextField fx:id="txtDireccion" styleClass="search-bar" prefHeight="40"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Correo Electrónico de Contacto" style="-fx-font-weight: bold; -fx-text-fill: #4A5568;"/>
+                    <TextField fx:id="txtCorreo" styleClass="search-bar" prefHeight="40"/>
+                </VBox>
+            </VBox>
+
+            <VBox spacing="20" HBox.hgrow="ALWAYS" prefWidth="400">
+
+                <VBox styleClass="card" spacing="20">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="mdi2c-cog-outline" iconSize="24" style="-fx-icon-color: #00796B;"/>
+                        <Label text="Preferencias del Sistema" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+                    </HBox>
+                    <Separator/>
+
+                    <VBox spacing="5">
+                        <Label text="Moneda Principal" style="-fx-font-weight: bold; -fx-text-fill: #4A5568;"/>
+                        <ComboBox fx:id="cmbMoneda" maxWidth="Infinity" styleClass="search-bar" prefHeight="40"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Tasa de Impuesto (%)" style="-fx-font-weight: bold; -fx-text-fill: #4A5568;"/>
+                        <TextField fx:id="txtImpuesto" styleClass="search-bar" prefHeight="40"/>
+                    </VBox>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button text="Guardar Cambios" onAction="#guardarCambios" styleClass="btn-primary" maxWidth="Infinity" prefHeight="50" style="-fx-font-size: 16px;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

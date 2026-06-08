@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox alignment="CENTER"
+      styleClass="main-content"
+      stylesheets="@../css/styles.css"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.LoginController">
+
+    <VBox styleClass="card"
+          alignment="CENTER"
+          spacing="20"
+          maxWidth="350">
+
+        <padding>
+            <Insets bottom="40" left="30" right="30" top="40"/>
+        </padding>
+
+        <HBox alignment="CENTER" spacing="10">
+            <FontIcon iconLiteral="mdi2p-pill"
+                      iconSize="40"
+                      style="-fx-icon-color: #00796B;"/>
+
+            <Label text="FarmaPlus"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #00796B;"/>
+        </HBox>
+
+        <Label text="Iniciar Sesión"
+               style="-fx-font-size: 16px; -fx-text-fill: #718096;"/>
+
+        <VBox spacing="8" prefWidth="290">
+            <Label text="Usuario"
+                   style="-fx-text-fill: #2D3748; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="txtUser"
+                       promptText="Ingrese su usuario"
+                       styleClass="search-bar"/>
+        </VBox>
+
+        <VBox spacing="8" prefWidth="290">
+            <Label text="Contraseña"
+                   style="-fx-text-fill: #2D3748; -fx-font-weight: bold;"/>
+
+            <PasswordField fx:id="txtPassword"
+                           promptText="••••••••"
+                           styleClass="search-bar"/>
+        </VBox>
+
+        <Label fx:id="lblError"
+               textFill="#E53E3E"
+               visible="false"
+               wrapText="true"
+               style="-fx-font-size: 12px;"/>
+
+        <Button text="Ingresar"
+                onAction="#handleLogin"
+                styleClass="btn-primary"
+                maxWidth="Infinity"
+                prefHeight="40">
+
+            <VBox.margin>
+                <Insets top="10"/>
+            </VBox.margin>
+
+        </Button>
+
+    </VBox>
+
+</VBox>

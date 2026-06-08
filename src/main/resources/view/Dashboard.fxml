@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController">
+
+    <VBox spacing="25" styleClass="main-content">
+        <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+        <VBox spacing="5">
+            <Label text="Panel Principal" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+            <Label text="¡Bienvenido! Aquí está el resumen de su farmacia." style="-fx-text-fill: #718096;" />
+        </VBox>
+
+        <GridPane fx:id="kpiGrid" hgap="20" vgap="20">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <!-- Ventas de Hoy -->
+            <VBox GridPane.columnIndex="0" styleClass="card" spacing="15">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <FontIcon iconLiteral="mdi2c-cash" iconSize="24" style="-fx-icon-color: #38A169;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Hoy" style="-fx-text-fill: #38A169; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                </HBox>
+                <VBox>
+                    <Label text="Ventas de Hoy" style="-fx-font-size: 14px; -fx-text-fill: #718096;"/>
+                    <Label fx:id="lblVentasHoy" text="S/ 0.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Total de Productos -->
+            <VBox GridPane.columnIndex="1" styleClass="card" spacing="15">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="24" style="-fx-icon-color: #00796B;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Activos" style="-fx-text-fill: #38A169; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                </HBox>
+                <VBox>
+                    <Label text="Total de Productos" style="-fx-font-size: 14px; -fx-text-fill: #718096;"/>
+                    <Label fx:id="lblTotalProductos" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Alertas Stock Bajo -->
+            <VBox GridPane.columnIndex="2" styleClass="card" spacing="15">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <FontIcon iconLiteral="mdi2a-alert-outline" iconSize="24" style="-fx-icon-color: #DD6B20;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Crítico" style="-fx-text-fill: #E53E3E; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                </HBox>
+                <VBox>
+                    <Label text="Alertas Stock Bajo" style="-fx-font-size: 14px; -fx-text-fill: #718096;"/>
+                    <Label fx:id="lblStockBajo" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #DD6B20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Clientes Totales -->
+            <VBox GridPane.columnIndex="3" styleClass="card" spacing="15">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <FontIcon iconLiteral="mdi2a-account-group-outline" iconSize="24" style="-fx-icon-color: #3182CE;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Registrados" style="-fx-text-fill: #38A169; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                </HBox>
+                <VBox>
+                    <Label text="Clientes Totales" style="-fx-font-size: 14px; -fx-text-fill: #718096;"/>
+                    <Label fx:id="lblClientesTotales" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+                </VBox>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="20" prefHeight="380">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="600" spacing="10">
+                <HBox alignment="CENTER_LEFT">
+                    <VBox>
+                        <Label text="Ventas Semanales" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #2D3748;"/>
+                        <Label text="Rendimiento de los últimos 7 días" style="-fx-text-fill: #718096; -fx-font-size: 12px;"/>
+                    </VBox>
+                </HBox>
+                <LineChart fx:id="salesChart" VBox.vgrow="ALWAYS" createSymbols="true" legendVisible="false">
+                    <xAxis><CategoryAxis label="Días"/></xAxis>
+                    <yAxis><NumberAxis label="Soles (S/)"/></yAxis>
+                </LineChart>
+            </VBox>
+
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="400" spacing="10">
+                <VBox>
+                    <Label text="Productos Principales" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #2D3748;"/>
+                    <Label text="Artículos más vendidos esta semana" style="-fx-text-fill: #718096; -fx-font-size: 12px;"/>
+                </VBox>
+                <BarChart fx:id="productsChart" VBox.vgrow="ALWAYS" legendVisible="false">
+                    <xAxis><CategoryAxis/></xAxis>
+                    <yAxis><NumberAxis/></yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

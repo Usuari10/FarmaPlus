@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="25" styleClass="main-content" stylesheets="@../css/styles.css"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.ReportesController">
+    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+    <!-- ── Barra superior ──────────────────────────────────── -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <VBox>
+            <Label text="Reporte de Ventas"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+            <Label text="Resumen diario y transacciones recientes"
+                   style="-fx-text-fill: #718096;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <!-- DatePicker -->
+            <DatePicker fx:id="datePicker"
+                        promptText="Seleccionar Fecha"
+                        onAction="#filtrarPorFecha"
+                        styleClass="search-bar"
+                        prefHeight="40"/>
+
+            <!-- Botón Exportar PDF (aún en desarrollo) -->
+            <Button text="Exportar PDF"
+                    onAction="#exportarPDF"
+                    style="-fx-background-color: #E2E8F0; -fx-text-fill: #2D3748;
+                           -fx-font-weight: bold; -fx-background-radius: 6px;
+                           -fx-cursor: hand;"
+                    prefHeight="40">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2f-file-pdf-box" iconSize="20"
+                              style="-fx-icon-color: #E53E3E;"/>
+                </graphic>
+            </Button>
+
+            <!-- Botón Exportar Excel — conectado a exportarExcel() -->
+            <Button text="Exportar Excel"
+                    onAction="#exportarExcel"
+                    style="-fx-background-color: #C6F6D5; -fx-text-fill: #276749;
+                           -fx-font-weight: bold; -fx-background-radius: 6px;
+                           -fx-cursor: hand;"
+                    prefHeight="40">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2f-file-excel-box" iconSize="20"
+                              style="-fx-icon-color: #2F855A;"/>
+                </graphic>
+            </Button>
+        </HBox>
+    </HBox>
+
+    <!-- ── KPIs ────────────────────────────────────────────── -->
+    <GridPane hgap="20" vgap="20">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+        </columnConstraints>
+
+        <VBox GridPane.columnIndex="0" styleClass="card" spacing="10">
+            <Label text="Ingresos Totales" style="-fx-text-fill: #718096;"/>
+            <Label fx:id="lblIngresosTotales" text="S/ 0.00"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #00796B;"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="1" styleClass="card" spacing="10">
+            <Label text="N° de Ventas" style="-fx-text-fill: #718096;"/>
+            <Label fx:id="lblNumeroVentas" text="0"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="2" styleClass="card" spacing="10">
+            <Label text="Productos Vendidos" style="-fx-text-fill: #718096;"/>
+            <Label fx:id="lblProductosVendidos" text="0"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="3" styleClass="card" spacing="10">
+            <Label text="Ticket Promedio" style="-fx-text-fill: #718096;"/>
+            <Label fx:id="lblTicketPromedio" text="S/ 0.00"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+        </VBox>
+    </GridPane>
+
+    <!-- ── Tabla de transacciones ───────────────────────────── -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="15">
+        <Label text="Historial de Transacciones"
+               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+
+        <TableView fx:id="tablaVentas" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colFolio"       text="Folio"        prefWidth="120"/>
+                <TableColumn fx:id="colFecha"       text="Fecha y Hora" prefWidth="180"/>
+                <TableColumn fx:id="colCliente"     text="Cliente"      prefWidth="250"/>
+                <TableColumn fx:id="colTotal"       text="Total (S/)"   prefWidth="120"/>
+                <TableColumn fx:id="colEstado"      text="Estado"       prefWidth="150"/>
+                <TableColumn fx:id="colSerie"       text="Serie"        prefWidth="80"/>
+                <TableColumn fx:id="colCorrelativo" text="Correlativo"  prefWidth="90"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
