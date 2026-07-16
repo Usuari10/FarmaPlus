@@ -63,6 +63,9 @@ public class ProductoDAOImpl implements ProductoDAO {
             p.setEstado(rs.getString("estado"));
         } catch (SQLException ignored) {
         }
+        try { p.setRequiereReceta(rs.getBoolean("requiere_receta")); } catch (SQLException ignored) { }
+        try { p.setCodigoBarras(rs.getString("codigo_barras")); } catch (SQLException ignored) { }
+        try { p.setUbicacion(rs.getString("ubicacion")); } catch (SQLException ignored) { }
         try {
             p.setCategoriaNombre(rs.getString("categoria"));
         } catch (SQLException ignored) {
@@ -166,7 +169,7 @@ public class ProductoDAOImpl implements ProductoDAO {
     public boolean insertar(Producto p) {
         String sql = "INSERT INTO medicamentos (codigo, nombre, laboratorio, presentacion, forma_farmaceutica, " +
                 "concentracion, id_categoria, precio_compra, precio_venta, stock_minimo, " +
-                "fecha_vencimiento, estado) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
+                "fecha_vencimiento, requiere_receta, codigo_barras, ubicacion, estado) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         Connection cn = ConexionBD.conectar();
         if (cn == null) return false;
         try (PreparedStatement ps = cn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -185,7 +188,10 @@ public class ProductoDAOImpl implements ProductoDAO {
             ps.setBigDecimal(9, p.getPrecioVenta());
             ps.setInt(10, p.getStockMinimo());
             ps.setDate(11, p.getFechaVencimiento() != null ? Date.valueOf(p.getFechaVencimiento()) : null);
-            ps.setString(12, p.getEstado() != null ? p.getEstado() : "activo");
+            ps.setBoolean(12, p.isRequiereReceta());
+            ps.setString(13, p.getCodigoBarras());
+            ps.setString(14, p.getUbicacion());
+            ps.setString(15, p.getEstado() != null ? p.getEstado() : "activo");
 
             int affected = ps.executeUpdate();
             if (affected > 0) {
@@ -209,7 +215,7 @@ public class ProductoDAOImpl implements ProductoDAO {
     public boolean actualizar(Producto p) {
         String sql = "UPDATE medicamentos SET codigo=?, nombre=?, laboratorio=?, presentacion=?, " +
                 "forma_farmaceutica=?, concentracion=?, id_categoria=?, precio_compra=?, " +
-                "precio_venta=?, stock_minimo=?, fecha_vencimiento=?, estado=? " +
+                "precio_venta=?, stock_minimo=?, fecha_vencimiento=?, requiere_receta=?, codigo_barras=?, ubicacion=?, estado=? " +
                 "WHERE id_medicamento=?";
         Connection cn = ConexionBD.conectar();
         if (cn == null) return false;
@@ -225,8 +231,11 @@ public class ProductoDAOImpl implements ProductoDAO {
             ps.setBigDecimal(9, p.getPrecioVenta());
             ps.setInt(10, p.getStockMinimo());
             ps.setDate(11, p.getFechaVencimiento() != null ? Date.valueOf(p.getFechaVencimiento()) : null);
-            ps.setString(12, p.getEstado() != null ? p.getEstado() : "activo");
-            ps.setInt(13, p.getIdMedicamento());
+            ps.setBoolean(12, p.isRequiereReceta());
+            ps.setString(13, p.getCodigoBarras());
+            ps.setString(14, p.getUbicacion());
+            ps.setString(15, p.getEstado() != null ? p.getEstado() : "activo");
+            ps.setInt(16, p.getIdMedicamento());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();
@@ -256,7 +265,7 @@ public class ProductoDAOImpl implements ProductoDAO {
     public List<Producto> listarConStock() {
         List<Producto> lista = new ArrayList<>();
         String sql = "SELECT v.id_medicamento, v.codigo, v.nombre, v.laboratorio, v.categoria, " +
-                "v.precio_compra, v.precio_venta, v.stock, v.stock_minimo, v.fecha_vencimiento, m.estado " +
+                "v.precio_compra, v.precio_venta, v.stock, v.stock_minimo, v.fecha_vencimiento, m.estado, m.requiere_receta, m.codigo_barras, m.ubicacion " +
                 "FROM vw_stock_actual v " +
                 "JOIN medicamentos m ON v.id_medicamento = m.id_medicamento " +
                 "WHERE m.estado = 'activo' " +
@@ -276,6 +285,48 @@ public class ProductoDAOImpl implements ProductoDAO {
                 p.setStock(rs.getInt("stock"));
                 p.setStockMinimo(rs.getInt("stock_minimo"));
                 p.setEstado(rs.getString("estado"));
+                p.setRequiereReceta(rs.getBoolean("requiere_receta"));
+                p.setCodigoBarras(rs.getString("codigo_barras"));
+                p.setUbicacion(rs.getString("ubicacion"));
+                Date fv = rs.getDate("fecha_vencimiento");
+                if (fv != null) p.setFechaVencimiento(fv.toLocalDate());
+                lista.add(p);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            ConexionBD.cerrar(cn);
+        }
+        return lista;
+    }
+    @Override
+    public List<Producto> listarConStockTodos() {
+        List<Producto> lista = new ArrayList<>();
+        String sql = "SELECT v.id_medicamento, v.codigo, v.nombre, v.laboratorio, v.categoria, " +
+                "v.precio_compra, v.precio_venta, v.stock, v.stock_minimo, v.fecha_vencimiento, m.estado, m.requiere_receta, m.codigo_barras, m.ubicacion " +
+                "FROM vw_stock_actual v " +
+                "JOIN medicamentos m ON v.id_medicamento = m.id_medicamento " +
+                "ORDER BY m.estado, v.nombre";
+        Connection cn = ConexionBD.conectar();
+        if (cn == null) return lista;
+        try (PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Producto p = new Producto();
+                p.setIdMedicamento(rs.getInt("id_medicamento"));
+                p.setCodigo(rs.getString("codigo"));
+                p.setNombre(rs.getString("nombre"));
+                p.setCategoriaNombre(rs.getString("categoria"));
+                p.setPrecioVenta(rs.getBigDecimal("precio_venta"));
+                p.setPrecio(rs.getDouble("precio_venta"));
+                p.setStock(rs.getInt("stock"));
+                p.setStockMinimo(rs.getInt("stock_minimo"));
+                p.setEstado(rs.getString("estado"));
+                p.setRequiereReceta(rs.getBoolean("requiere_receta"));
+                p.setCodigoBarras(rs.getString("codigo_barras"));
+                p.setUbicacion(rs.getString("ubicacion"));
+                Date fv = rs.getDate("fecha_vencimiento");
+                if (fv != null) p.setFechaVencimiento(fv.toLocalDate());
                 lista.add(p);
             }
         } catch (SQLException e) {
@@ -319,14 +370,18 @@ public class ProductoDAOImpl implements ProductoDAO {
         return -1;
     }
     public boolean ajustarStock(int idMedicamento, int cantidadDiferencia, int idUsuario) {
+        if (cantidadDiferencia == 0) return true;
+        String tipo = cantidadDiferencia > 0 ? "ajuste" : "salida";
+        int cantidad = Math.abs(cantidadDiferencia);
         String sql = "INSERT INTO movimientos_stock (id_medicamento, id_usuario, tipo_movimiento, cantidad, observacion) " +
-                "VALUES (?, ?, 'ajuste', ?, 'Ajuste manual desde gestión de productos')";
+                "VALUES (?, ?, ?, ?, 'Ajuste manual desde gestión de productos')";
         Connection cn = ConexionBD.conectar();
         if (cn == null) return false;
         try (PreparedStatement ps = cn.prepareStatement(sql)) {
             ps.setInt(1, idMedicamento);
             ps.setInt(2, idUsuario);
-            ps.setInt(3, cantidadDiferencia);
+            ps.setString(3, tipo);
+            ps.setInt(4, cantidad);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();

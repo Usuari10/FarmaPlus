@@ -16,7 +16,7 @@
         <HBox spacing="20">
             <VBox styleClass="card" spacing="20" HBox.hgrow="ALWAYS" prefWidth="500">
                 <HBox alignment="CENTER_LEFT" spacing="10">
-                    <FontIcon iconLiteral="mdi2s-storefront-outline" iconSize="24" style="-fx-icon-color: #00796B;"/>
+                    <FontIcon iconLiteral="mdi2s-storefront-outline" iconSize="24" iconColor="#00796B"/>
                     <Label text="Perfil del Negocio" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
                 </HBox>
                 <Separator/>
@@ -52,7 +52,7 @@
 
                 <VBox styleClass="card" spacing="20">
                     <HBox alignment="CENTER_LEFT" spacing="10">
-                        <FontIcon iconLiteral="mdi2c-cog-outline" iconSize="24" style="-fx-icon-color: #00796B;"/>
+                        <FontIcon iconLiteral="mdi2c-cog-outline" iconSize="24" iconColor="#00796B"/>
                         <Label text="Preferencias del Sistema" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
                     </HBox>
                     <Separator/>

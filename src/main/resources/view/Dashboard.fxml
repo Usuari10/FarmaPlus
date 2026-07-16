@@ -26,7 +26,7 @@
             <!-- Ventas de Hoy -->
             <VBox GridPane.columnIndex="0" styleClass="card" spacing="15">
                 <HBox alignment="CENTER_LEFT" spacing="10">
-                    <FontIcon iconLiteral="mdi2c-cash-multiple" iconSize="24" style="-fx-icon-color: #38A169;"/>
+                    <FontIcon iconLiteral="mdi2c-cash-multiple" iconSize="24" iconColor="#38A169"/>
                     <Region HBox.hgrow="ALWAYS"/>
                     <Label text="Hoy" style="-fx-text-fill: #38A169; -fx-font-weight: bold; -fx-font-size: 12px;"/>
                 </HBox>
@@ -39,7 +39,7 @@
             <!-- Total de Productos -->
             <VBox GridPane.columnIndex="1" styleClass="card" spacing="15">
                 <HBox alignment="CENTER_LEFT" spacing="10">
-                    <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="24" style="-fx-icon-color: #00796B;"/>
+                    <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="24" iconColor="#00796B"/>
                     <Region HBox.hgrow="ALWAYS"/>
                     <Label text="Activos" style="-fx-text-fill: #38A169; -fx-font-weight: bold; -fx-font-size: 12px;"/>
                 </HBox>
@@ -52,7 +52,7 @@
             <!-- Alertas Stock Bajo -->
             <VBox GridPane.columnIndex="2" styleClass="card" spacing="15">
                 <HBox alignment="CENTER_LEFT" spacing="10">
-                    <FontIcon iconLiteral="mdi2a-alert-outline" iconSize="24" style="-fx-icon-color: #DD6B20;"/>
+                    <FontIcon iconLiteral="mdi2a-alert-outline" iconSize="24" iconColor="#DD6B20"/>
                     <Region HBox.hgrow="ALWAYS"/>
                     <Label text="Crítico" style="-fx-text-fill: #E53E3E; -fx-font-weight: bold; -fx-font-size: 12px;"/>
                 </HBox>
@@ -65,7 +65,7 @@
             <!-- Clientes Totales -->
             <VBox GridPane.columnIndex="3" styleClass="card" spacing="15">
                 <HBox alignment="CENTER_LEFT" spacing="10">
-                    <FontIcon iconLiteral="mdi2a-account-group-outline" iconSize="24" style="-fx-icon-color: #3182CE;"/>
+                    <FontIcon iconLiteral="mdi2a-account-group-outline" iconSize="24" iconColor="#3182CE"/>
                     <Region HBox.hgrow="ALWAYS"/>
                     <Label text="Registrados" style="-fx-text-fill: #38A169; -fx-font-weight: bold; -fx-font-size: 12px;"/>
                 </HBox>
@@ -73,6 +73,31 @@
                     <Label text="Clientes Totales" style="-fx-font-size: 14px; -fx-text-fill: #718096;"/>
                     <Label fx:id="lblClientesTotales" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
                 </VBox>
+            </VBox>
+
+            <VBox GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="card" spacing="10">
+                <Label text="Ganancia Bruta Hoy" style="-fx-text-fill:#718096;"/>
+                <Label fx:id="lblGananciaHoy" text="S/ 0.00" style="-fx-font-size:21px;-fx-font-weight:bold;-fx-text-fill:#2F855A;"/>
+            </VBox>
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="card" spacing="10">
+                <Label text="Lotes por Vencer" style="-fx-text-fill:#718096;"/>
+                <Label fx:id="lblLotesVencer" text="0" style="-fx-font-size:21px;-fx-font-weight:bold;-fx-text-fill:#DD6B20;"/>
+            </VBox>
+            <VBox GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="card" spacing="10">
+                <Label text="Recetas Pendientes" style="-fx-text-fill:#718096;"/>
+                <Label fx:id="lblRecetasPendientes" text="0" style="-fx-font-size:21px;-fx-font-weight:bold;-fx-text-fill:#805AD5;"/>
+            </VBox>
+            <VBox GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="card" spacing="10">
+                <Label text="Estado de Caja" style="-fx-text-fill:#718096;"/>
+                <Label fx:id="lblEstadoCaja" text="CERRADA" style="-fx-font-size:21px;-fx-font-weight:bold;-fx-text-fill:#3182CE;"/>
+            </VBox>
+            <VBox GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2" styleClass="card" spacing="10">
+                <Label text="Stock Valorizado" style="-fx-text-fill:#718096;"/>
+                <Label fx:id="lblStockValorizado" text="S/ 0.00" style="-fx-font-size:21px;-fx-font-weight:bold;-fx-text-fill:#2B6CB0;"/>
+            </VBox>
+            <VBox GridPane.columnIndex="2" GridPane.rowIndex="2" GridPane.columnSpan="2" styleClass="card" spacing="10">
+                <Label text="Compras Pendientes" style="-fx-text-fill:#718096;"/>
+                <Label fx:id="lblComprasPendientes" text="0" style="-fx-font-size:21px;-fx-font-weight:bold;-fx-text-fill:#B7791F;"/>
             </VBox>
         </GridPane>
 

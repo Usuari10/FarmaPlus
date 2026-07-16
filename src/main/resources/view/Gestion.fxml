@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" stylesheets="@../css/styles.css"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.GestionController">
+  <VBox spacing="18" styleClass="main-content">
+    <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+      <FontIcon iconLiteral="mdi2c-clipboard-pulse-outline" iconSize="28" iconColor="#00796B"/>
+      <VBox>
+        <Label text="Gestión Integral" style="-fx-font-size:24px;-fx-font-weight:bold;-fx-text-fill:#2D3748;"/>
+        <Label text="Lotes, compras, recetas, inventario, caja, auditoría y respaldos" style="-fx-text-fill:#718096;"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="Actualizar" onAction="#refrescarTodo" styleClass="btn-secondary"/>
+    </HBox>
+
+    <TabPane fx:id="tabGestion" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+      <Tab text="Lotes y compras">
+        <HBox spacing="16">
+          <VBox styleClass="card" spacing="10" prefWidth="340">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label text="Registrar compra y lote" styleClass="section-title"/>
+            <Label text="Proveedor"/><ComboBox fx:id="cbProveedorCompra" maxWidth="Infinity"/>
+            <Label text="Producto"/><ComboBox fx:id="cbProductoCompra" maxWidth="Infinity"/>
+            <Label text="Documento de compra"/><TextField fx:id="txtDocumentoCompra" promptText="Factura / guía"/>
+            <HBox spacing="8"><VBox HBox.hgrow="ALWAYS"><Label text="N° lote"/><TextField fx:id="txtNumeroLote"/></VBox><VBox HBox.hgrow="ALWAYS"><Label text="Vencimiento"/><DatePicker fx:id="dpVencimientoLote"/></VBox></HBox>
+            <HBox spacing="8"><VBox HBox.hgrow="ALWAYS"><Label text="Cantidad"/><TextField fx:id="txtCantidadCompra"/></VBox><VBox HBox.hgrow="ALWAYS"><Label text="Costo unitario"/><TextField fx:id="txtCostoCompra"/></VBox></HBox>
+            <Button fx:id="btnRegistrarCompra" text="Registrar compra" onAction="#registrarCompra" styleClass="btn-primary" maxWidth="Infinity"/>
+            <Separator/>
+            <Label text="Nuevo proveedor" styleClass="section-title"/>
+            <TextField fx:id="txtProveedorNombre" promptText="Nombre o razón social"/>
+            <TextField fx:id="txtProveedorRuc" promptText="RUC (11 dígitos)"/>
+            <HBox spacing="8"><TextField fx:id="txtProveedorTelefono" promptText="Teléfono" HBox.hgrow="ALWAYS"/><TextField fx:id="txtProveedorCorreo" promptText="Correo" HBox.hgrow="ALWAYS"/></HBox>
+            <Button fx:id="btnRegistrarProveedor" text="Guardar proveedor" onAction="#registrarProveedor" styleClass="btn-secondary" maxWidth="Infinity"/>
+          </VBox>
+          <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+              <VBox HBox.hgrow="ALWAYS">
+                <Label text="Alertas y gestión de lotes" styleClass="section-title"/>
+                <Label fx:id="lblAlertasLotes" text="-" style="-fx-text-fill:#DD6B20;-fx-font-weight:bold;"/>
+              </VBox>
+              <CheckBox fx:id="chkOcultarAgotados" text="Ocultar agotados"/>
+            </HBox>
+            <TableView fx:id="tablaLotes" VBox.vgrow="ALWAYS"><columns>
+              <TableColumn fx:id="colLoteProducto" text="Medicamento" prefWidth="180"/><TableColumn fx:id="colLoteNumero" text="Lote" prefWidth="100"/><TableColumn fx:id="colLoteProveedor" text="Proveedor" prefWidth="150"/><TableColumn fx:id="colLoteVencimiento" text="Vencimiento" prefWidth="150"/><TableColumn fx:id="colLoteStock" text="Stock" prefWidth="70"/><TableColumn fx:id="colLoteEstado" text="Estado" prefWidth="90"/>
+            </columns></TableView>
+            <Separator/>
+            <Label text="Administrar lote seleccionado" styleClass="section-title"/>
+            <Label fx:id="lblLoteSeleccionado" text="Seleccione un lote de la tabla." style="-fx-text-fill:#4A5568;-fx-font-weight:bold;" wrapText="true"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+              <DatePicker fx:id="dpNuevaFechaLote" promptText="Nueva fecha" prefWidth="155"/>
+              <TextField fx:id="txtMotivoLote" promptText="Motivo u observación obligatoria" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <FlowPane hgap="8" vgap="8">
+              <Button fx:id="btnCorregirFechaLote" text="Corregir fecha" onAction="#corregirFechaLote" styleClass="btn-secondary"/>
+              <Button fx:id="btnBloquearLote" text="Bloquear lote" onAction="#bloquearLote" styleClass="btn-warning"/>
+              <Button fx:id="btnDarBajaLote" text="Dar de baja" onAction="#darBajaLote" styleClass="btn-danger"/>
+              <Button fx:id="btnReactivarLote" text="Reactivar lote" onAction="#reactivarLote" styleClass="btn-primary"/>
+            </FlowPane>
+            <Label text="Corregir fecha solo debe usarse cuando el dato fue registrado por error. Dar de baja retira el stock del lote y deja evidencia en auditoría." wrapText="true" style="-fx-text-fill:#718096;-fx-font-size:11px;"/>
+          </VBox>
+        </HBox>
+      </Tab>
+
+      <Tab text="Recetas">
+        <HBox spacing="16">
+          <VBox styleClass="card" spacing="10" prefWidth="350"><padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label text="Registro de receta médica" styleClass="section-title"/>
+            <TextField fx:id="txtNumeroReceta" promptText="Número de receta"/><TextField fx:id="txtPacienteReceta" promptText="Paciente"/><TextField fx:id="txtMedicoReceta" promptText="Médico"/><TextField fx:id="txtCmpReceta" promptText="CMP"/>
+            <ComboBox fx:id="cbProductoReceta" promptText="Medicamento autorizado" maxWidth="Infinity"/>
+            <TextField fx:id="txtCantidadReceta" promptText="Cantidad autorizada"/>
+            <HBox spacing="8"><DatePicker fx:id="dpEmisionReceta" HBox.hgrow="ALWAYS"/><DatePicker fx:id="dpVencimientoReceta" HBox.hgrow="ALWAYS"/></HBox>
+            <TextField fx:id="txtObservacionReceta" promptText="Observación"/>
+            <Button text="Registrar receta" onAction="#registrarReceta" styleClass="btn-primary" maxWidth="Infinity"/>
+            <Button fx:id="btnValidarReceta" text="Validar receta seleccionada" onAction="#validarReceta" styleClass="btn-secondary" maxWidth="Infinity"/>
+          </VBox>
+          <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10"><padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label text="Historial de recetas" styleClass="section-title"/>
+            <TableView fx:id="tablaRecetas" VBox.vgrow="ALWAYS"><columns><TableColumn fx:id="colRecetaNumero" text="Número" prefWidth="100"/><TableColumn fx:id="colRecetaPaciente" text="Paciente" prefWidth="170"/><TableColumn fx:id="colRecetaMedicamento" text="Medicamento" prefWidth="180"/><TableColumn fx:id="colRecetaFecha" text="Emisión" prefWidth="100"/><TableColumn fx:id="colRecetaEstado" text="Estado" prefWidth="100"/></columns></TableView>
+          </VBox>
+        </HBox>
+      </Tab>
+
+      <Tab text="Inventario físico">
+        <VBox styleClass="card" spacing="12"><padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+          <Label text="Conteo y ajuste de inventario" styleClass="section-title"/>
+          <ComboBox fx:id="cbProductoInventario" promptText="Seleccione producto" maxWidth="Infinity"/>
+          <HBox spacing="20"><Label fx:id="lblStockSistema" text="Stock sistema: -" styleClass="kpi-inline"/><Label fx:id="lblDiferenciaInventario" text="Diferencia: -" styleClass="kpi-inline"/></HBox>
+          <TextField fx:id="txtStockFisico" promptText="Stock contado físicamente"/><TextField fx:id="txtMotivoInventario" promptText="Motivo del ajuste"/>
+          <Button text="Cerrar conteo y ajustar stock" onAction="#ajustarInventario" styleClass="btn-primary" maxWidth="Infinity"/>
+          <Label text="La operación genera un acta en la base de datos y un movimiento de stock auditable." style="-fx-text-fill:#718096;"/>
+        </VBox>
+      </Tab>
+
+      <Tab text="Caja diaria">
+        <VBox styleClass="card" spacing="14"><padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+          <Label fx:id="lblEstadoCaja" text="CAJA CERRADA" style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#00796B;"/><Label fx:id="lblResumenCaja" text="-"/>
+          <Separator/><Label text="Apertura" styleClass="section-title"/><TextField fx:id="txtMontoInicial" promptText="Monto inicial"/><Button text="Abrir caja" onAction="#abrirCaja" styleClass="btn-primary"/>
+          <Separator/><Label text="Cierre" styleClass="section-title"/><TextField fx:id="txtMontoContado" promptText="Monto contado"/><TextField fx:id="txtObservacionCaja" promptText="Observación de cierre"/><Button text="Cerrar caja" onAction="#cerrarCaja" styleClass="btn-secondary"/>
+        </VBox>
+      </Tab>
+
+      <Tab text="Auditoría y respaldo">
+        <VBox spacing="12">
+          <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT"><padding><Insets top="14" right="14" bottom="14" left="14"/></padding><Label text="Copia de seguridad de la base de datos" styleClass="section-title"/><Region HBox.hgrow="ALWAYS"/><Button fx:id="btnBackup" text="Crear respaldo SQL" onAction="#crearBackup" styleClass="btn-primary"/><Button fx:id="btnRestaurarBackup" text="Restaurar respaldo" onAction="#restaurarBackup" styleClass="btn-secondary"/></HBox>
+          <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS"><padding><Insets top="14" right="14" bottom="14" left="14"/></padding><Label text="Últimas acciones registradas" styleClass="section-title"/><TableView fx:id="tablaAuditoria" VBox.vgrow="ALWAYS"><columns><TableColumn fx:id="colAuditFecha" text="Fecha" prefWidth="140"/><TableColumn fx:id="colAuditUsuario" text="Usuario" prefWidth="100"/><TableColumn fx:id="colAuditModulo" text="Módulo" prefWidth="110"/><TableColumn fx:id="colAuditAccion" text="Acción" prefWidth="100"/><TableColumn fx:id="colAuditDetalle" text="Detalle" prefWidth="380"/></columns></TableView></VBox>
+        </VBox>
+      </Tab>
+    </TabPane>
+  </VBox>
+</ScrollPane>

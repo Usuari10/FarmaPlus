@@ -3,6 +3,7 @@ package service;
 import dao.impl.ProductoDAOImpl;
 import dao.interfaces.ProductoDAO;
 import model.Producto;
+import util.Permisos;
 
 import java.util.List;
 
@@ -44,6 +45,7 @@ public class ProductoService {
      * @return true si se guardó correctamente
      */
     public boolean guardar(Producto p) {
+        Permisos.exigir(Permisos.puedeGestionarProductos(), "No tiene permisos para modificar productos.");
         // Validaciones básicas
         if (p.getNombre() == null || p.getNombre().isBlank()) return false;
         if (p.getPrecioVenta() == null) return false;
@@ -56,6 +58,7 @@ public class ProductoService {
     }
 
     public boolean eliminar(int id) {
+        Permisos.exigir(Permisos.esAdmin(), "Solo el administrador puede eliminar productos.");
         return dao.eliminar(id);
     }
 }

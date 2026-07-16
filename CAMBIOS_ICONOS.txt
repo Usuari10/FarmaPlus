@@ -1,0 +1,20 @@
+CORRECCIÓN DE ICONOS IKONLI
+
+1. Se reemplazó en todos los FontIcon:
+   style="-fx-icon-color: ...;"
+
+   por:
+   iconColor="..."
+
+El atributo style reemplazaba el estilo interno que Ikonli genera para la familia tipográfica del icono. Por eso se mostraban cuadros vacíos.
+
+2. Se eliminaron del pom.xml las dependencias duplicadas de Ikonli 12.3.1.
+   El proyecto conserva una sola versión: 12.4.0.
+
+3. Se eliminó target para forzar una compilación limpia.
+
+EN INTELLIJ:
+- Abra pom.xml.
+- Pulse Maven > Reload Project.
+- Build > Rebuild Project.
+- Ejecute app.Main o app.App.

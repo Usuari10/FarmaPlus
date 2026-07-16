@@ -37,3 +37,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# IntelliJ / compilación / pruebas
+.idea/
+*.iml
+out/
+target/
+*.log

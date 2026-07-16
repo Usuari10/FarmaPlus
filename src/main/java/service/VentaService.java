@@ -9,6 +9,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import util.DataStore;
+import util.Permisos;
 
 
 public class VentaService {
@@ -33,12 +35,16 @@ public class VentaService {
             venta.setTipoDocumento("boleta");
         if (venta.getDescuento() == null)
             venta.setDescuento(BigDecimal.ZERO);
+        if ("factura".equalsIgnoreCase(venta.getTipoDocumento())) {
+            if (venta.getRucCliente() == null || !venta.getRucCliente().matches("\\d{11}"))
+                throw new IllegalArgumentException("La factura requiere un RUC válido de 11 dígitos.");
+            if (venta.getRazonSocial() == null || venta.getRazonSocial().isBlank())
+                throw new IllegalArgumentException("La factura requiere la razón social del cliente.");
+        }
 
         // Establecer fecha actual si no se ha establecido
-        if (venta.getFechaPedido() == null) {
-            venta.setFechaPedido(LocalDateTime.now());
-            venta.setFechaEmision(LocalDateTime.now());
-        }
+        if (venta.getFechaPedido() == null) venta.setFechaPedido(LocalDateTime.now());
+        if (venta.getFechaEmision() == null) venta.setFechaEmision(LocalDateTime.now());
 
         // Calcular totales
         venta.calcularTotales();
@@ -80,12 +86,18 @@ public class VentaService {
     }
 
     public boolean anular(int idPedido) {
-        Venta venta = obtenerPorId(idPedido);
-        if (venta != null) {
-            venta.setEstadoPago("anulado");
-            return dao.anularVenta(idPedido);
+        return anular(idPedido, "Anulación solicitada desde reportes");
+    }
+
+    public boolean anular(int idPedido, String motivo) {
+        Permisos.exigir(Permisos.puedeAnularVentas(), "Solo el administrador puede anular ventas.");
+        if (motivo == null || motivo.isBlank()) {
+            throw new IllegalArgumentException("Debe indicar el motivo de la anulación.");
         }
-        return false;
+        Venta venta = obtenerPorId(idPedido);
+        if (venta == null) return false;
+        if ("anulado".equalsIgnoreCase(venta.getEstadoPago())) return false;
+        return dao.anularVenta(idPedido, DataStore.getInstance().getIdUsuarioActual(), motivo.trim());
     }
 
     /** Calcula el total de ventas de una lista (para reportes) */

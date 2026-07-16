@@ -1,0 +1,15 @@
+FARMAPLUS - CAMBIOS IMPLEMENTADOS
+
+- Se conservaron los iconos corregidos y la búsqueda global de productos/clientes.
+- Se agregó logo de Farma Plus en resources/images.
+- Se implementó reporte de ventas PDF profesional.
+- Se implementó boleta y factura PDF A4.
+- Se implementó ticket PDF de 80 mm.
+- Se configuró IGV académico de 10 %.
+- Se agregaron series B001 y F001 con correlativo automático.
+- Se agregó código QR y total en letras.
+- Se agregó reimpresión desde Reportes.
+- Se agregó XML UBL 2.1 y ZIP Beta académico, sin envío real a SUNAT.
+- Se agregó adaptador HTTP y OpenAPI para OWASP ZAP.
+
+- La venta se conserva registrada aunque falle la creación del PDF/XML; se puede reimprimir desde Reportes.

@@ -20,6 +20,7 @@ public interface VentaDAO {
     List<Venta> listarPorCliente(int idCliente);
     Venta buscarPorId(int idPedido);
     boolean anularVenta(int idPedido);
+    boolean anularVenta(int idPedido, int idUsuario, String motivo);
 
     /** Siguiente correlativo para una serie dada (B001 o F001) */
     int obtenerSiguienteCorrelativo(String serie);

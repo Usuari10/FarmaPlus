@@ -136,3 +136,43 @@
 .icon-button:hover {
     -fx-background-color: -bg-color;
 }
+/* Módulos de gestión integral */
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2D3748;
+}
+.btn-secondary {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #2D3748;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 9px 14px;
+}
+.btn-secondary:hover { -fx-background-color: #CBD5E0; }
+.kpi-inline { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #4A5568; }
+.tab-pane .tab-header-area .tab-header-background { -fx-background-color: transparent; }
+.tab-pane .tab { -fx-background-color: #E2E8F0; -fx-background-radius: 8 8 0 0; }
+.tab-pane .tab:selected { -fx-background-color: #FFFFFF; }
+.tab-pane .tab:selected .tab-label { -fx-text-fill: #00796B; -fx-font-weight: bold; }
+
+/* Gestión directa de lotes */
+.btn-warning {
+    -fx-background-color: #DD6B20;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 9px 14px;
+}
+.btn-warning:hover { -fx-background-color: #C05621; }
+.btn-danger {
+    -fx-background-color: #C53030;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 9px 14px;
+}
+.btn-danger:hover { -fx-background-color: #9B2C2C; }

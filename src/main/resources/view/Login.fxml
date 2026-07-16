@@ -23,8 +23,7 @@
 
         <HBox alignment="CENTER" spacing="10">
             <FontIcon iconLiteral="mdi2p-pill"
-                      iconSize="40"
-                      style="-fx-icon-color: #00796B;"/>
+                      iconSize="40" iconColor="#00796B"/>
 
             <Label text="FarmaPlus"
                    style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #00796B;"/>

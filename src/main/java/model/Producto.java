@@ -18,6 +18,9 @@ public class Producto {
     private BigDecimal precioVenta;
     private int stockMinimo;
     private LocalDate fechaVencimiento;
+    private boolean requiereReceta;
+    private String codigoBarras;
+    private String ubicacion;
     private String estado;
     private int stock;
 
@@ -97,6 +100,14 @@ public class Producto {
 
     public LocalDate getFechaVencimiento() { return fechaVencimiento; }
     public void setFechaVencimiento(LocalDate fechaVencimiento) { this.fechaVencimiento = fechaVencimiento; }
+
+    public boolean isRequiereReceta() { return requiereReceta; }
+    public boolean getRequiereReceta() { return requiereReceta; }
+    public void setRequiereReceta(boolean requiereReceta) { this.requiereReceta = requiereReceta; }
+    public String getCodigoBarras() { return codigoBarras; }
+    public void setCodigoBarras(String codigoBarras) { this.codigoBarras = codigoBarras; }
+    public String getUbicacion() { return ubicacion; }
+    public void setUbicacion(String ubicacion) { this.ubicacion = ubicacion; }
 
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }

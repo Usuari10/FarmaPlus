@@ -13,6 +13,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import model.Usuario;
 import util.DataStore;
+import service.AuditoriaService;
 
 public class LoginController {
 
@@ -47,13 +48,15 @@ public class LoginController {
             System.out.println("Usuario: " + usuario.getNombreUsuario());
             System.out.println("Rol: " + usuario.getRol());
 
-            DataStore.getInstance().setUsuarioActual(usuario); // ← corrección aplicada
+            DataStore.getInstance().setUsuarioActual(usuario); // sesión activa
+            AuditoriaService.registrar("AUTENTICACION", "LOGIN_EXITOSO", "usuario", String.valueOf(usuario.getIdUsuario()), usuario.getNombreUsuario());
 
             cargarDashboard();
 
         } else {
             mostrarError("Usuario o contraseña incorrectos.");
             usuarioDAO.registrarIntentoFallido(usuarioTexto);
+            AuditoriaService.registrar("AUTENTICACION", "LOGIN_FALLIDO", "usuario", usuarioTexto, "Credenciales inválidas");
             txtPassword.clear();
         }
     }

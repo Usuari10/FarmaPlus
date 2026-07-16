@@ -39,6 +39,19 @@ public class ClienteDAOImpl implements ClienteDAO {
         finally { ConexionBD.cerrar(cn); }
         return lista;
     }
+    @Override
+    public List<Cliente> listarTodosConInactivos() {
+        List<Cliente> lista = new ArrayList<>();
+        String sql = "SELECT * FROM cliente ORDER BY estado, apellido, nombre";
+        Connection cn = ConexionBD.conectar();
+        if (cn == null) return lista;
+        try (PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) lista.add(mapear(rs));
+        } catch (SQLException e) { e.printStackTrace(); }
+        finally { ConexionBD.cerrar(cn); }
+        return lista;
+    }
 
     @Override
     public Cliente buscarPorId(int id) {
@@ -86,39 +99,45 @@ public class ClienteDAOImpl implements ClienteDAO {
             ps.setString(7, c.getDireccion());
             ps.setString(8, "activo");
             return ps.executeUpdate() > 0;
-        } catch (SQLException e) { e.printStackTrace(); return false; }
-        finally { ConexionBD.cerrar(cn); }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            System.out.println("Ya existe un cliente con ese tipo y número de documento.");
+            return false;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        } finally {
+            ConexionBD.cerrar(cn);
+        }
     }
+        @Override
+        public boolean actualizar(Cliente c) {
+            String sql = "UPDATE cliente SET tipo_documento=?, nombre=?, apellido=?, " +
+                    "dni=?, telefono=?, email=?, direccion=? WHERE id_cliente=?";
+            Connection cn = ConexionBD.conectar();
+            if (cn == null) return false;
+            try (PreparedStatement ps = cn.prepareStatement(sql)) {
+                ps.setString(1, c.getTipoDocumento());
+                ps.setString(2, c.getNombre());
+                ps.setString(3, c.getApellido());
+                ps.setString(4, c.getDni());
+                ps.setString(5, c.getTelefono());
+                ps.setString(6, c.getEmail());
+                ps.setString(7, c.getDireccion());
+                ps.setInt(8, c.getIdCliente());
+                return ps.executeUpdate() > 0;
+            } catch (SQLException e) { e.printStackTrace(); return false; }
+            finally { ConexionBD.cerrar(cn); }
+        }
 
-    @Override
-    public boolean actualizar(Cliente c) {
-        String sql = "UPDATE cliente SET tipo_documento=?, nombre=?, apellido=?, " +
-                "dni=?, telefono=?, email=?, direccion=? WHERE id_cliente=?";
-        Connection cn = ConexionBD.conectar();
-        if (cn == null) return false;
-        try (PreparedStatement ps = cn.prepareStatement(sql)) {
-            ps.setString(1, c.getTipoDocumento());
-            ps.setString(2, c.getNombre());
-            ps.setString(3, c.getApellido());
-            ps.setString(4, c.getDni());
-            ps.setString(5, c.getTelefono());
-            ps.setString(6, c.getEmail());
-            ps.setString(7, c.getDireccion());
-            ps.setInt(8, c.getIdCliente());
-            return ps.executeUpdate() > 0;
-        } catch (SQLException e) { e.printStackTrace(); return false; }
-        finally { ConexionBD.cerrar(cn); }
+        @Override
+        public boolean eliminar(int id) {
+            String sql = "UPDATE cliente SET estado='inactivo' WHERE id_cliente=?";
+            Connection cn = ConexionBD.conectar();
+            if (cn == null) return false;
+            try (PreparedStatement ps = cn.prepareStatement(sql)) {
+                ps.setInt(1, id);
+                return ps.executeUpdate() > 0;
+            } catch (SQLException e) { e.printStackTrace(); return false; }
+            finally { ConexionBD.cerrar(cn); }
+        }
     }
-
-    @Override
-    public boolean eliminar(int id) {
-        String sql = "UPDATE cliente SET estado='inactivo' WHERE id_cliente=?";
-        Connection cn = ConexionBD.conectar();
-        if (cn == null) return false;
-        try (PreparedStatement ps = cn.prepareStatement(sql)) {
-            ps.setInt(1, id);
-            return ps.executeUpdate() > 0;
-        } catch (SQLException e) { e.printStackTrace(); return false; }
-        finally { ConexionBD.cerrar(cn); }
-    }
-}

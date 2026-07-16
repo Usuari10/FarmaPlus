@@ -1,0 +1,100 @@
+openapi: 3.0.3
+info:
+  title: FarmaPlus - API académica para OWASP ZAP
+  version: 1.1.0
+  description: >-
+    Adaptador HTTP local de pruebas para analizar autenticación, productos y
+    clientes. El endpoint de clientes requiere un token Bearer obtenido desde
+    POST /api/login.
+servers:
+  - url: http://127.0.0.1:9090
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: UUID
+paths:
+  /api/health:
+    get:
+      summary: Estado del adaptador
+      responses:
+        '200':
+          description: Servicio disponible
+  /api/productos:
+    get:
+      summary: Buscar productos
+      parameters:
+        - in: query
+          name: buscar
+          schema:
+            type: string
+            maxLength: 100
+          example: paracetamol
+      responses:
+        '200':
+          description: Lista de productos
+        '400':
+          description: Parámetro no válido
+        '405':
+          description: Método no permitido
+  /api/clientes:
+    get:
+      summary: Buscar clientes protegidos
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: buscar
+          schema:
+            type: string
+            maxLength: 100
+          example: cliente
+        - in: query
+          name: dni
+          schema:
+            type: string
+            maxLength: 20
+          example: '12345678'
+      responses:
+        '200':
+          description: Lista de clientes
+        '400':
+          description: Parámetros no válidos
+        '401':
+          description: Token ausente, inválido o expirado
+        '405':
+          description: Método no permitido
+  /api/login:
+    post:
+      summary: Probar autenticación y obtener token temporal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [usuario, contrasena]
+              properties:
+                usuario:
+                  type: string
+                  maxLength: 100
+                  example: admin
+                contrasena:
+                  type: string
+                  format: password
+                  maxLength: 200
+                  example: prueba
+      responses:
+        '200':
+          description: Autenticación correcta; devuelve token Bearer temporal
+        '400':
+          description: Datos incompletos o JSON no válido
+        '401':
+          description: Credenciales inválidas
+        '405':
+          description: Método no permitido
+        '413':
+          description: Cuerpo demasiado grande
+        '415':
+          description: Content-Type no soportado

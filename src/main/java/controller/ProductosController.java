@@ -6,9 +6,15 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import model.Producto;
 import util.DataStore;
+import util.Permisos;
+import service.AuditoriaService;
 import dao.impl.ProductoDAOImpl;
 import java.math.BigDecimal;
 import java.util.List;
+// ProductosController.java
+// Agrega este import.
+
+import java.util.Locale;
 
 public class ProductosController {
 
@@ -16,8 +22,12 @@ public class ProductosController {
     @FXML private TableColumn<Producto, String> colCodigo, colNombre, colCategoria;
     @FXML private TableColumn<Producto, Double> colPrecio;
     @FXML private TableColumn<Producto, Integer> colStock;
+    @FXML private TableColumn<Producto, String> colReceta;
 
     @FXML private TextField txtCodigo, txtNombre, txtPrecio, txtStock, txtBuscar;
+    @FXML private TextField txtCodigoBarras, txtUbicacion;
+    @FXML private DatePicker dpFechaVencimiento;
+    @FXML private CheckBox chkRequiereReceta;
     @FXML private ComboBox<String> cmbCategoria;
 
     @FXML private TextField txtPrecioCompra;
@@ -75,6 +85,7 @@ public class ProductosController {
         });
         colPrecio.setCellValueFactory(cellData -> cellData.getValue().precioProperty().asObject());
         colStock.setCellValueFactory(cellData -> cellData.getValue().stockProperty().asObject());
+        colReceta.setCellValueFactory(cellData -> new javafx.beans.property.SimpleStringProperty(cellData.getValue().isRequiereReceta() ? "Sí" : "No"));
         tablaProductos.setItems(inventario);
     }
 
@@ -85,6 +96,10 @@ public class ProductosController {
         txtNombre.setText(p.getNombre() != null ? p.getNombre() : "");
         txtPrecio.setText(String.valueOf(p.getPrecio()));
         txtStock.setText(String.valueOf(p.getStock()));
+        txtCodigoBarras.setText(p.getCodigoBarras() == null ? "" : p.getCodigoBarras());
+        txtUbicacion.setText(p.getUbicacion() == null ? "" : p.getUbicacion());
+        dpFechaVencimiento.setValue(p.getFechaVencimiento());
+        chkRequiereReceta.setSelected(p.isRequiereReceta());
 
         String categoria = p.getCategoria();
         if (categoria == null || categoria.isEmpty()) {
@@ -101,6 +116,7 @@ public class ProductosController {
     @FXML
     private void guardarProducto() {
         try {
+            Permisos.exigir(Permisos.puedeGestionarProductos(), "No tiene permisos para modificar productos.");
             String codigo = txtCodigo.getText();
             if (codigo == null) codigo = "";
             codigo = codigo.trim().toUpperCase();
@@ -212,16 +228,21 @@ public class ProductosController {
                 productoSeleccionado.setPrecio(precio);
                 productoSeleccionado.setPrecioVenta(BigDecimal.valueOf(precio));
                 productoSeleccionado.setStock(stock);
+                productoSeleccionado.setCodigoBarras(txtCodigoBarras.getText());
+                productoSeleccionado.setUbicacion(txtUbicacion.getText());
+                productoSeleccionado.setFechaVencimiento(dpFechaVencimiento.getValue());
+                productoSeleccionado.setRequiereReceta(chkRequiereReceta.isSelected());
 
                 boolean ok = dao.actualizar(productoSeleccionado);
 
                 if (ok && stockAnterior != stock) {
                     int diferencia = stock - stockAnterior;
-                    dao.ajustarStock(productoSeleccionado.getIdMedicamento(), diferencia, 1); // 1 = id usuario por defecto
+                    dao.ajustarStock(productoSeleccionado.getIdMedicamento(), diferencia, DataStore.getInstance().getIdUsuarioActual()); // 1 = id usuario por defecto
                 }
                 if (ok) {
                     cargarInventario();
                     tablaProductos.refresh();
+                    AuditoriaService.registrar("PRODUCTOS", "ACTUALIZAR", "medicamentos", String.valueOf(productoSeleccionado.getIdMedicamento()), nombre);
                     mostrarInfo("Producto actualizado correctamente.");
                     limpiarFormulario();
                 } else {
@@ -244,6 +265,10 @@ public class ProductosController {
                 nuevo.setIdCategoria(idCategoria);
                 nuevo.setPrecioCompra(BigDecimal.valueOf(precioCompra));
                 nuevo.setPrecioVenta(BigDecimal.valueOf(precio));
+                nuevo.setCodigoBarras(txtCodigoBarras.getText());
+                nuevo.setUbicacion(txtUbicacion.getText());
+                nuevo.setFechaVencimiento(dpFechaVencimiento.getValue());
+                nuevo.setRequiereReceta(chkRequiereReceta.isSelected());
 
                 boolean ok = dao.insertar(nuevo);
                 System.out.println("Insertar ok: " + ok);
@@ -252,7 +277,7 @@ public class ProductosController {
 
                 if (ok) {
                     if (stock > 0) {
-                        boolean movOk = dao.ajustarStock(nuevo.getIdMedicamento(), stock, 1);
+                        boolean movOk = dao.ajustarStock(nuevo.getIdMedicamento(), stock, DataStore.getInstance().getIdUsuarioActual());
                         System.out.println("Movimiento ok: " + movOk);
                     }
                     cargarInventario();
@@ -271,6 +296,8 @@ public class ProductosController {
 
     @FXML
     private void eliminarProducto() {
+        try { Permisos.exigir(Permisos.esAdmin(), "Solo el administrador puede eliminar productos."); }
+        catch (SecurityException e) { mostrarAlerta("Permiso denegado", e.getMessage()); return; }
         if (productoSeleccionado == null) {
             mostrarAlerta("Selección", "Seleccione un producto de la tabla para eliminar.");
             return;
@@ -304,6 +331,7 @@ public class ProductosController {
                         System.out.println("Antes de limpiarFormulario");
                         limpiarFormulario();
                         System.out.println("Antes de mostrarInfo");
+                        AuditoriaService.registrar("PRODUCTOS", "DESACTIVAR", "medicamentos", String.valueOf(productoAEliminar.getIdMedicamento()), nombreProducto);
                         mostrarInfo("Producto eliminado correctamente.");
                         System.out.println("Todo ok");
                     }else {
@@ -329,25 +357,57 @@ public class ProductosController {
         tablaProductos.getSelectionModel().clearSelection();
         txtCodigo.requestFocus();
         txtPrecioCompra.clear();
+        txtCodigoBarras.clear();
+        txtUbicacion.clear();
+        dpFechaVencimiento.setValue(null);
+        chkRequiereReceta.setSelected(false);
     }
 
+    // ProductosController.java
+// Reemplaza tu método buscarProducto por este.
+
     private void buscarProducto(String texto) {
-        if (texto == null || texto.isEmpty()) {
+        if (texto == null || texto.trim().isEmpty()) {
             tablaProductos.setItems(inventario);
             return;
         }
 
-        String lower = texto.toLowerCase();
-        ObservableList<Producto> filtrados = FXCollections.observableArrayList();
+        String busqueda = texto.trim().toLowerCase(Locale.ROOT);
 
-        for (Producto p : inventario) {
-            String nombre = p.getNombre() != null ? p.getNombre().toLowerCase() : "";
-            String codigo = p.getCodigo() != null ? p.getCodigo().toLowerCase() : "";
+        ObservableList<Producto> filtrados =
+                FXCollections.observableArrayList();
 
-            if (nombre.contains(lower) || codigo.contains(lower)) {
-                filtrados.add(p);
+        for (Producto producto : inventario) {
+            String codigo = producto.getCodigo() == null
+                    ? ""
+                    : producto.getCodigo().toLowerCase(Locale.ROOT);
+
+            String nombre = producto.getNombre() == null
+                    ? ""
+                    : producto.getNombre().toLowerCase(Locale.ROOT);
+
+            String laboratorio = producto.getLaboratorio() == null
+                    ? ""
+                    : producto.getLaboratorio().toLowerCase(Locale.ROOT);
+
+            String categoria = producto.getCategoria() == null
+                    ? ""
+                    : producto.getCategoria().toLowerCase(Locale.ROOT);
+
+            String categoriaNombre = producto.getCategoriaNombre() == null
+                    ? ""
+                    : producto.getCategoriaNombre().toLowerCase(Locale.ROOT);
+
+            if (codigo.contains(busqueda)
+                    || nombre.contains(busqueda)
+                    || laboratorio.contains(busqueda)
+                    || categoria.contains(busqueda)
+                    || categoriaNombre.contains(busqueda)) {
+
+                filtrados.add(producto);
             }
         }
+
         tablaProductos.setItems(filtrados);
     }
 
@@ -363,5 +423,22 @@ public class ProductosController {
         alert.setTitle("Éxito");
         alert.setHeaderText(null);
         alert.showAndWait();
+    }
+    // ProductosController.java
+// Agrega este método antes del último cierre de la clase.
+
+    public void buscarDesdeBarra(String texto) {
+        String criterio = texto == null ? "" : texto.trim();
+
+        txtBuscar.setText(criterio);
+        buscarProducto(criterio);
+
+        if (!tablaProductos.getItems().isEmpty()) {
+            tablaProductos.getSelectionModel().selectFirst();
+            tablaProductos.scrollTo(0);
+        }
+
+        txtBuscar.requestFocus();
+        txtBuscar.positionCaret(txtBuscar.getText().length());
     }
 }

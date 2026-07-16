@@ -1,0 +1,32 @@
+FARMAPLUS - PRUEBAS TDD CORREGIDAS
+=================================
+
+PROBLEMAS CORREGIDOS
+1. El ZIP tenía una carpeta exterior sin pom.xml y con metadatos .idea incompletos.
+2. VentaTest calculaba el subtotal con IGV 18 %, pero FarmaPlus usa IGV académico 10 %.
+3. ControllersInstanceTest creaba MainController fuera del toolkit JavaFX; se reemplazó por pruebas de existencia de FXML/CSS.
+4. Varias pruebas unitarias abrían conexiones reales a MySQL.
+5. El pom.xml incluía Mockito y TestFX aunque ninguna prueba los utilizaba.
+6. Faltaba maven-surefire-plugin para ejecutar JUnit 5 de manera estable.
+
+COMANDOS
+- Pruebas unitarias:
+  .\mvnw.cmd clean test
+
+- Ejecutar una integración manual desde IntelliJ:
+  ConexionBDIT o DaoLecturaIT
+  (requiere MySQL y la base farmacia_final)
+
+- Ejecutar FarmaPlus:
+  .\mvnw.cmd javafx:run
+
+APERTURA EN INTELLIJ
+1. File > Close Project.
+2. Elimina la carpeta antigua del listado de recientes si apunta al directorio exterior.
+3. File > Open.
+4. Selecciona directamente el pom.xml de esta carpeta.
+5. Open as Project.
+6. Maven > Reload All Maven Projects.
+7. Usa JDK 17.
+
+No agregues JUnit al module-info.java: JUnit solo pertenece al alcance test.

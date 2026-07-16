@@ -27,7 +27,7 @@
                         styleClass="search-bar"
                         prefHeight="40"/>
 
-            <!-- Botón Exportar PDF (aún en desarrollo) -->
+            <!-- Exportación PDF profesional -->
             <Button text="Exportar PDF"
                     onAction="#exportarPDF"
                     style="-fx-background-color: #E2E8F0; -fx-text-fill: #2D3748;
@@ -35,8 +35,7 @@
                            -fx-cursor: hand;"
                     prefHeight="40">
                 <graphic>
-                    <FontIcon iconLiteral="mdi2f-file-pdf-box" iconSize="20"
-                              style="-fx-icon-color: #E53E3E;"/>
+                    <FontIcon iconLiteral="mdi2f-file-pdf-box" iconSize="20" iconColor="#E53E3E"/>
                 </graphic>
             </Button>
 
@@ -48,8 +47,7 @@
                            -fx-cursor: hand;"
                     prefHeight="40">
                 <graphic>
-                    <FontIcon iconLiteral="mdi2f-file-excel-box" iconSize="20"
-                              style="-fx-icon-color: #2F855A;"/>
+                    <FontIcon iconLiteral="mdi2f-file-excel-box" iconSize="20" iconColor="#2F855A"/>
                 </graphic>
             </Button>
         </HBox>
@@ -58,10 +56,11 @@
     <!-- ── KPIs ────────────────────────────────────────────── -->
     <GridPane hgap="20" vgap="20">
         <columnConstraints>
-            <ColumnConstraints percentWidth="25"/>
-            <ColumnConstraints percentWidth="25"/>
-            <ColumnConstraints percentWidth="25"/>
-            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
         </columnConstraints>
 
         <VBox GridPane.columnIndex="0" styleClass="card" spacing="10">
@@ -87,12 +86,28 @@
             <Label fx:id="lblTicketPromedio" text="S/ 0.00"
                    style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
         </VBox>
+        <VBox GridPane.columnIndex="4" styleClass="card" spacing="10">
+            <Label text="Ganancia Bruta" style="-fx-text-fill: #718096;"/>
+            <Label fx:id="lblGananciaBruta" text="S/ 0.00"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2F855A;"/>
+        </VBox>
     </GridPane>
 
     <!-- ── Tabla de transacciones ───────────────────────────── -->
     <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="15">
-        <Label text="Historial de Transacciones"
-               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Historial de Transacciones"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Reimprimir A4" onAction="#reimprimirA4"
+                    style="-fx-background-color: #E6FFFA; -fx-text-fill: #00695C; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Button text="Ticket 80 mm" onAction="#reimprimirTicket"
+                    style="-fx-background-color: #EDF2F7; -fx-text-fill: #2D3748; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Button text="Generar XML Beta" onAction="#generarXmlBeta"
+                    style="-fx-background-color: #FFF5F5; -fx-text-fill: #C53030; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Button text="Anular venta" onAction="#anularVenta"
+                    style="-fx-background-color: #FED7D7; -fx-text-fill: #C53030; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
 
         <TableView fx:id="tablaVentas" VBox.vgrow="ALWAYS">
             <columns>

@@ -15,17 +15,13 @@ public class DataStore {
 
     private DataStore() {
         inventario = FXCollections.observableArrayList(
-                new dao.impl.ProductoDAOImpl().listarConStock()
+                new dao.impl.ProductoDAOImpl().listarConStockTodos()
         );
 
         clientes = FXCollections.observableArrayList(
-                new ClienteDAOImpl().listarTodos()
+                new ClienteDAOImpl().listarTodosConInactivos()
         );
-        }
-
-    // Reemplaza el campo estático:
-    // private static DataStore instance;
-    // por este holder interno:
+    }
 
     private static class Holder {
         private static final DataStore INSTANCE = new DataStore();
@@ -41,8 +37,9 @@ public class DataStore {
     private Usuario usuarioActual;
 
     public void recargarClientes() {
-        clientes.setAll(new ClienteDAOImpl().listarTodos());
+        clientes.setAll(new ClienteDAOImpl().listarTodosConInactivos());
     }
+
     public VentaService getVentaService() { return ventaService; }
 
     public Usuario getUsuarioActual() { return usuarioActual; }
@@ -50,5 +47,4 @@ public class DataStore {
     public int getIdUsuarioActual() {
         return usuarioActual != null ? usuarioActual.getIdUsuario() : 1;
     }
-
 }

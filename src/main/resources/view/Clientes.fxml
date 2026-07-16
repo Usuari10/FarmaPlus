@@ -9,7 +9,7 @@
 
     <VBox styleClass="card" prefWidth="320" spacing="15">
         <HBox alignment="CENTER_LEFT" spacing="10">
-            <FontIcon iconLiteral="mdi2a-account-box" iconSize="24" style="-fx-icon-color: #00796B;"/>
+            <FontIcon iconLiteral="mdi2a-account-box" iconSize="24" iconColor="#00796B"/>
             <Label text="Perfil del Cliente" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2D3748;"/>
         </HBox>
         <Separator/>
@@ -51,7 +51,7 @@
             <Region HBox.hgrow="ALWAYS"/>
             <HBox alignment="CENTER_LEFT" spacing="10" styleClass="search-bar-container" style="-fx-background-color: #F5F7FA;">
                 <padding><Insets top="0" right="15" bottom="0" left="15"/></padding>
-                <FontIcon iconLiteral="mdi2m-magnify" iconSize="20" style="-fx-icon-color: #A0AEC0;"/>
+                <FontIcon iconLiteral="mdi2m-magnify" iconSize="20" iconColor="#A0AEC0"/>
                 <TextField fx:id="txtBuscar" promptText="Buscar por DNI o Nombre..." prefWidth="250" styleClass="search-bar-transparent"/>
             </HBox>
         </HBox>

@@ -5,6 +5,7 @@ import java.util.List;
 
 public interface ProductoDAO {
     List<Producto> listarTodos();
+    List<Producto> listarConStockTodos();
     List<Producto> listarActivos();
     List<Producto> buscarPorNombre(String nombre);
     Producto buscarPorId(int idMedicamento);

@@ -13,6 +13,7 @@ import javafx.scene.layout.GridPane;
 import javafx.util.Duration;
 import model.Venta;
 import service.VentaService;
+import service.GestionService;
 import util.DataStore;
 
 import java.math.BigDecimal;
@@ -30,6 +31,9 @@ public class DashboardController {
     @FXML private Label lblTotalProductos;
     @FXML private Label lblStockBajo;
     @FXML private Label lblClientesTotales;
+    @FXML private Label lblGananciaHoy, lblLotesVencer, lblRecetasPendientes, lblEstadoCaja;
+    @FXML private Label lblStockValorizado, lblComprasPendientes;
+    private final GestionService gestionService = new GestionService();
 
     @FXML
     public void initialize() {
@@ -66,6 +70,14 @@ public class DashboardController {
             int clientes = new ClienteDAOImpl().listarTodos().size();
             if (lblClientesTotales != null)
                 lblClientesTotales.setText(String.valueOf(clientes));
+
+            Map<String, BigDecimal> resumen = gestionService.resumenDashboard();
+            if (lblGananciaHoy != null) lblGananciaHoy.setText("S/ " + resumen.getOrDefault("gananciaHoy", BigDecimal.ZERO).setScale(2, java.math.RoundingMode.HALF_UP));
+            if (lblLotesVencer != null) lblLotesVencer.setText(String.valueOf(resumen.getOrDefault("lotesPorVencer", BigDecimal.ZERO).intValue()));
+            if (lblRecetasPendientes != null) lblRecetasPendientes.setText(String.valueOf(gestionService.contarRecetasPendientes()));
+            if (lblEstadoCaja != null) lblEstadoCaja.setText(gestionService.obtenerCajaAbierta() == null ? "CERRADA" : "ABIERTA");
+            if (lblStockValorizado != null) lblStockValorizado.setText("S/ " + resumen.getOrDefault("stockValorizado", BigDecimal.ZERO).setScale(2, java.math.RoundingMode.HALF_UP));
+            if (lblComprasPendientes != null) lblComprasPendientes.setText(String.valueOf(resumen.getOrDefault("comprasPendientes", BigDecimal.ZERO).intValue()));
 
         } catch (Exception e) {
             e.printStackTrace();

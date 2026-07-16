@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import config.EmpresaConfig;
 import javafx.beans.property.*;
 
     public class Venta {
@@ -34,6 +35,8 @@ import javafx.beans.property.*;
         // Solo para facturas
         private String rucCliente;
         private String razonSocial;
+        private String clienteDocumento;
+        private String vendedorNombre;
 
         // Detalle de items
         private List<DetalleVenta> detalles = new ArrayList<>();
@@ -61,7 +64,8 @@ import javafx.beans.property.*;
             }
             if (descuento == null) descuento = BigDecimal.ZERO;
             sub = sub.subtract(descuento);
-            this.subtotal = sub.divide(new BigDecimal("1.18"), 2, java.math.RoundingMode.HALF_UP);
+            BigDecimal divisor = BigDecimal.ONE.add(EmpresaConfig.TASA_IGV);
+            this.subtotal = sub.divide(divisor, 2, java.math.RoundingMode.HALF_UP);
             this.igv      = sub.subtract(this.subtotal).setScale(2, java.math.RoundingMode.HALF_UP);
             this.totalFinal = sub.setScale(2, java.math.RoundingMode.HALF_UP);
         }
@@ -131,6 +135,12 @@ import javafx.beans.property.*;
 
         public String getRazonSocial() { return razonSocial; }
         public void setRazonSocial(String razonSocial) { this.razonSocial = razonSocial; }
+
+        public String getClienteDocumento() { return clienteDocumento; }
+        public void setClienteDocumento(String clienteDocumento) { this.clienteDocumento = clienteDocumento; }
+
+        public String getVendedorNombre() { return vendedorNombre; }
+        public void setVendedorNombre(String vendedorNombre) { this.vendedorNombre = vendedorNombre; }
 
         public List<DetalleVenta> getDetalles() { return detalles; }
         public void setDetalles(List<DetalleVenta> detalles) { this.detalles = detalles; }

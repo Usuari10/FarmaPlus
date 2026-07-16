@@ -13,6 +13,7 @@ public class Views {
     public static final String CLIENTES = "/view/Clientes.fxml";
     public static final String REPORTES = "/view/Reportes.fxml";
     public static final String CONFIGURACION = "/view/Configuracion.fxml";
+    public static final String GESTION = "/view/Gestion.fxml";
 
     // Rutas CSS
     public static final String STYLES = "/css/styles.css";

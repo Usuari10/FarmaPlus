@@ -17,7 +17,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
         u.setNombre(rs.getString("nombre"));
         u.setApellido(rs.getString("apellido"));
         u.setRol(rs.getString("rol"));
-        u.setCorreo(rs.getString("correo"));
+        u.setCorreo(rs.getString("email"));
         u.setTelefono(rs.getString("telefono"));
         u.setEstado(rs.getString("estado"));
         u.setIntentosFallidos(rs.getInt("intentos_fallidos"));
@@ -59,7 +59,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
 
     @Override
     public Usuario autenticar(String nombreUsuario, String contrasenaPlana) {
-        String sql = "SELECT * FROM usuario WHERE nombre_usuario=? AND contrasena=SHA2(?,256) " +
+        String sql = "SELECT * FROM usuario WHERE nombre_usuario=? AND password=SHA2(?,256) " +
                 "AND estado='activo' AND intentos_fallidos < 5";
         Connection cn = ConexionBD.conectar();
         if (cn == null) return null;
@@ -81,7 +81,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
 
     @Override
     public boolean insertar(Usuario u, String contrasenaPlana) {
-        String sql = "INSERT INTO usuario (nombre_usuario, contrasena, nombre, apellido, rol, correo, telefono, estado) " +
+        String sql = "INSERT INTO usuario (nombre_usuario, password, nombre, apellido, rol, email, telefono, estado) " +
                 "VALUES (?, SHA2(?,256), ?,?,?,?,?,?)";
         Connection cn = ConexionBD.conectar();
         if (cn == null) return false;
@@ -118,7 +118,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
 
     @Override
     public boolean cambiarContrasena(int idUsuario, String nuevaContrasenaPlana) {
-        String sql = "UPDATE usuario SET contrasena=SHA2(?,256) WHERE id_usuario=?";
+        String sql = "UPDATE usuario SET password=SHA2(?,256) WHERE id_usuario=?";
         Connection cn = ConexionBD.conectar();
         if (cn == null) return false;
         try (PreparedStatement ps = cn.prepareStatement(sql)) {

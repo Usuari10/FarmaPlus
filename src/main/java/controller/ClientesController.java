@@ -7,7 +7,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import model.Cliente;
 import util.DataStore;
+import service.AuditoriaService;
+// ClientesController.java
+// Agrega este import.
 
+import java.util.Locale;
 public class ClientesController {
 
     @FXML private TableView<Cliente> tablaClientes;
@@ -73,6 +77,7 @@ public class ClientesController {
             boolean ok = dao.actualizar(existente);
             if (ok) {
                 tablaClientes.refresh();
+                AuditoriaService.registrar("CLIENTES", "ACTUALIZAR", "cliente", String.valueOf(existente.getIdCliente()), existente.getNombreCompleto());
                 mostrarInfo("Cliente actualizado correctamente.");
             } else {
                 mostrarAlerta("Error", "No se pudo actualizar el cliente en la base de datos.");
@@ -84,6 +89,7 @@ public class ClientesController {
             boolean ok = dao.insertar(nuevo);
             if (ok) {
                 DataStore.getInstance().recargarClientes(); // refresca desde BD con id generado
+                AuditoriaService.registrar("CLIENTES", "REGISTRAR", "cliente", nuevo.getDni(), nuevo.getNombreCompleto());
                 mostrarInfo("Cliente guardado correctamente.");
             } else {
                 mostrarAlerta("Error", "No se pudo guardar el cliente. Verifica que el DNI no esté duplicado.");
@@ -111,6 +117,7 @@ public class ClientesController {
                 boolean ok = dao.eliminar(seleccionado.getIdCliente());
                 if (ok) {
                     listaClientes.remove(seleccionado);
+                    AuditoriaService.registrar("CLIENTES", "DESACTIVAR", "cliente", String.valueOf(seleccionado.getIdCliente()), seleccionado.getNombreCompleto());
                     limpiarFormulario();
                     mostrarInfo("Cliente eliminado.");
                 } else {
@@ -130,19 +137,56 @@ public class ClientesController {
         tablaClientes.getSelectionModel().clearSelection();
     }
 
+    // ClientesController.java
+// Reemplaza tu método buscarCliente por este.
+
     private void buscarCliente(String texto) {
-        if (texto == null || texto.isEmpty()) {
+        if (texto == null || texto.trim().isEmpty()) {
             tablaClientes.setItems(listaClientes);
             return;
         }
-        String lower = texto.toLowerCase();
-        ObservableList<Cliente> filtrados = FXCollections.observableArrayList();
-        for (Cliente c : listaClientes) {
-            if (c.getNombre().toLowerCase().contains(lower) ||
-                    c.getDni().toLowerCase().contains(lower)) {
-                filtrados.add(c);
+
+        String busqueda = texto.trim().toLowerCase(Locale.ROOT);
+
+        ObservableList<Cliente> filtrados =
+                FXCollections.observableArrayList();
+
+        for (Cliente cliente : listaClientes) {
+            String dni = cliente.getDni() == null
+                    ? ""
+                    : cliente.getDni().toLowerCase(Locale.ROOT);
+
+            String nombre = cliente.getNombre() == null
+                    ? ""
+                    : cliente.getNombre().toLowerCase(Locale.ROOT);
+
+            String apellido = cliente.getApellido() == null
+                    ? ""
+                    : cliente.getApellido().toLowerCase(Locale.ROOT);
+
+            String nombreCompleto = cliente.getNombreCompleto() == null
+                    ? ""
+                    : cliente.getNombreCompleto().toLowerCase(Locale.ROOT);
+
+            String telefono = cliente.getTelefono() == null
+                    ? ""
+                    : cliente.getTelefono().toLowerCase(Locale.ROOT);
+
+            String correo = cliente.getCorreo() == null
+                    ? ""
+                    : cliente.getCorreo().toLowerCase(Locale.ROOT);
+
+            if (dni.contains(busqueda)
+                    || nombre.contains(busqueda)
+                    || apellido.contains(busqueda)
+                    || nombreCompleto.contains(busqueda)
+                    || telefono.contains(busqueda)
+                    || correo.contains(busqueda)) {
+
+                filtrados.add(cliente);
             }
         }
+
         tablaClientes.setItems(filtrados);
     }
 
@@ -158,5 +202,22 @@ public class ClientesController {
         alert.setTitle("Éxito");
         alert.setHeaderText(null);
         alert.show();
+    }
+    // ClientesController.java
+// Agrega este método antes del último cierre de la clase.
+
+    public void buscarDesdeBarra(String texto) {
+        String criterio = texto == null ? "" : texto.trim();
+
+        txtBuscar.setText(criterio);
+        buscarCliente(criterio);
+
+        if (!tablaClientes.getItems().isEmpty()) {
+            tablaClientes.getSelectionModel().selectFirst();
+            tablaClientes.scrollTo(0);
+        }
+
+        txtBuscar.requestFocus();
+        txtBuscar.positionCaret(txtBuscar.getText().length());
     }
 }
